@@ -1,0 +1,65 @@
+<div class="user-list-container">
+  <h2>Управление пользователями</h2>
+  
+  <!-- Панель фильтров -->
+  <div class="filters-panel">
+    <div class="search-section">
+      <label for="search">Поиск по имени:</label>
+      <input 
+        id="search"
+        type="text" 
+        [(ngModel)]="searchTerm" 
+        (input)="onSearchChange()"
+        placeholder="Введите имя пользователя..."
+        class="search-input">
+    </div>
+    
+    <div class="filter-section">
+      <label for="statusFilter">Фильтр по статусу:</label>
+      <select 
+        id="statusFilter"
+        [(ngModel)]="statusFilter" 
+        (change)="onStatusFilterChange()"
+        class="status-filter">
+        <option value="all">Все пользователи</option>
+        <option value="active">Активные</option>
+        <option value="inactive">Неактивные</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Список пользователей -->
+  <div class="users-section">
+    <h3>Список пользователей ({{ filteredUsers.length }})</h3>
+    
+    <div class="users-list" *ngIf="filteredUsers.length > 0">
+      <div *ngFor="let user of filteredUsers" class="user-card">
+        <div 
+          class="user-item"
+          [class.active]="user.active"
+          [class.inactive]="!user.active"
+          [class.selected]="selectedUserId === user.id"
+          (click)="onUserClick(user)">
+          <div class="user-info">
+            <span class="user-name">{{ user.name }}</span>
+            <span class="user-status" [class.status-active]="user.active" [class.status-inactive]="!user.active">
+              {{ user.active ? 'Активен' : 'Неактивен' }}
+            </span>
+          </div>
+        </div>
+        
+        <!-- Блок с email появляется прямо под выбранным пользователем -->
+        <div class="user-email-info" *ngIf="selectedUserId === user.id">
+          <div class="email-display">
+            <strong>Email:</strong> {{ user.email }}
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="no-users" *ngIf="filteredUsers.length === 0">
+      <p>Пользователи не найдены</p>
+    </div>
+  </div>
+
+</div>
